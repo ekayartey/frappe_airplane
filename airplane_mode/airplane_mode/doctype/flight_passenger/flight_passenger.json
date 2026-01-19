@@ -9,6 +9,8 @@
   "section_break_cnp1",
   "first_name",
   "last_name",
+  "column_break_qrgv",
+  "full_name",
   "dob"
  ],
  "fields": [
@@ -36,6 +38,16 @@
    "in_list_view": 1,
    "label": "Date of Birth",
    "reqd": 1
+  },
+  {
+   "fieldname": "column_break_qrgv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -46,7 +58,7 @@
    "link_fieldname": "name"
   }
  ],
- "modified": "2025-11-22 20:56:37.513220",
+ "modified": "2025-11-28 16:40:41.123943",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Flight Passenger",
@@ -72,5 +84,5 @@
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "title_field": "first_name"
+ "title_field": "full_name"
 }

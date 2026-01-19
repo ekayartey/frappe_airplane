@@ -8,18 +8,25 @@
  "field_order": [
   "section_break_smsq",
   "passenger",
-  "source_airport",
-  "source_airport_code",
+  "status",
   "column_break_kcge",
   "flight",
-  "destination_airport",
+  "seat",
+  "section_break_gwmi",
+  "source_airport_code",
+  "column_break_rpgk",
   "destination_airport_code",
+  "section_break_ynhg",
+  "add_ons",
+  "section_break_izis",
+  "flight_price",
+  "column_break_cihh",
+  "amount",
   "departure_details_section",
   "departure_date",
   "departure_time",
   "column_break_uwyb",
   "flight_duration",
-  "status",
   "amended_from"
  ],
  "fields": [
@@ -46,49 +53,36 @@
    "reqd": 1
   },
   {
-   "fieldname": "source_airport",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Source Airport",
-   "options": "Airport",
-   "reqd": 1
-  },
-  {
-   "fieldname": "destination_airport",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Destination Airport",
-   "options": "Airport",
-   "reqd": 1
-  },
-  {
    "fieldname": "flight",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Flight",
-   "options": "Airplane",
+   "options": "Airplane Flight",
    "reqd": 1
   },
   {
+   "fetch_from": "flight.departure_date",
    "fieldname": "departure_date",
    "fieldtype": "Date",
    "label": "Departure Date",
    "reqd": 1
   },
   {
+   "fetch_from": "flight.departure_time",
    "fieldname": "departure_time",
    "fieldtype": "Time",
    "label": "Departure Time",
    "reqd": 1
   },
   {
+   "fetch_from": "flight.duration",
    "fieldname": "flight_duration",
    "fieldtype": "Duration",
    "label": "Duration of Flight",
    "reqd": 1
   },
   {
-   "fetch_from": "source_airport.code",
+   "fetch_from": "flight.source_airport_code",
    "fetch_if_empty": 1,
    "fieldname": "source_airport_code",
    "fieldtype": "Read Only",
@@ -96,7 +90,7 @@
    "reqd": 1
   },
   {
-   "fetch_from": "destination_airport.code",
+   "fetch_from": "flight.destination_airport_code",
    "fetch_if_empty": 1,
    "fieldname": "destination_airport_code",
    "fieldtype": "Read Only",
@@ -124,13 +118,57 @@
    "label": "Status",
    "options": "Booked\nChecked-In\nBoarded",
    "reqd": 1
+  },
+  {
+   "fieldname": "add_ons",
+   "fieldtype": "Table",
+   "label": "Add-ons",
+   "options": "Airplane Ticket Add-on Item"
+  },
+  {
+   "fieldname": "section_break_ynhg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "flight_price",
+   "fieldtype": "Currency",
+   "label": "Flight Price",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "seat",
+   "fieldtype": "Data",
+   "label": "Seat"
+  },
+  {
+   "fieldname": "section_break_gwmi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_rpgk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_izis",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_cihh",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-11-22 17:10:46.868905",
+ "modified": "2025-12-07 14:19:32.366328",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Airplane Ticket",
